@@ -98,7 +98,7 @@ async function r2Put(key, data) {
 }
 async function preparePdf(file, prefix, localPdf) {
   const work = await fs.mkdtemp(path.join(temp, 'pdf-'));
-  const original = path.join(work, file.name.replace(/\.pptx$/i, '.pdf'));
+  const original = path.join(work, file.name.replace(/\.(pptx|docx)$/i, '.pdf'));
   if (localPdf) await fs.copyFile(localPdf, original);
   else await driveDownload(file, original);
   run('compress-pdf.sh', work);
@@ -127,6 +127,22 @@ async function preparePresentation(file) {
   } else if (office.status !== 0) throw Error(`LibreOffice conversion failed: ${office.stderr || office.error?.message}`);
   await fs.access(converted);
   return preparePdf(file, 'predicas', converted);
+}
+async function prepareDocument(file) {
+  const work = await fs.mkdtemp(path.join(temp, 'document-'));
+  const source = path.join(work, file.name);
+  const converted = path.join(work, file.name.replace(/\.docx$/i, '.pdf'));
+  await driveDownload(file, source);
+  const office = spawnSync('soffice', ['--headless', '--convert-to', 'pdf', '--outdir', work, source], { encoding: 'utf8' });
+  if (office.error?.code === 'ENOENT' && process.platform === 'darwin') {
+    const script = ['on run argv', 'set sourceFile to POSIX file (item 1 of argv)', 'set targetFile to POSIX file (item 2 of argv)',
+      'tell application "Pages"', 'set documentFile to open sourceFile', 'export documentFile to targetFile as PDF',
+      'close documentFile saving no', 'end tell', 'end run'];
+    const result = spawnSync('osascript', script.flatMap((line) => ['-e', line]).concat(source, converted), { encoding: 'utf8' });
+    if (result.status !== 0) throw Error(`Pages conversion failed: ${result.stderr || result.error?.message}`);
+  } else if (office.status !== 0) throw Error(`LibreOffice conversion failed: ${office.stderr || office.error?.message}`);
+  await fs.access(converted);
+  return preparePdf(file, 'discipulado', converted);
 }
 async function preparePredicaImage(file, service) {
   const imageWork = await fs.mkdtemp(path.join(temp, 'predica-image-'));
@@ -191,14 +207,14 @@ try {
   const manifest = { action, month, year, dryRun, sourceFolder: target.name, pdfs: [] };
   if (action === 'refugio') {
     const files = await driveList(target.id);
-    const material = exactlyOne(files, (f) => f.mimeType === 'application/pdf' && /^temas?\s+de\s+/.test(normalize(f.name)), 'material PDF');
+    const material = exactlyOne(files, (f) => ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(f.mimeType) && /^temas?\s+de\s+/.test(normalize(f.name)), 'material PDF or DOCX');
     const presentation = exactlyOne(files, (f) => f.mimeType === 'application/pdf' && /tema[\s_-]*1/.test(normalize(f.name)), 'presentation PDF');
     const desiredDoc = normalize(args.doc || 'Descripción Web');
     const doc = exactlyOne(files, (f) => f.mimeType === 'application/vnd.google-apps.document' && normalize(f.name) === desiredDoc, `document ${desiredDoc}`);
     const image = exactlyOne(files, (f) => /^image\//.test(f.mimeType) && normalize(f.name).startsWith(month), 'cover image');
     const docPath = path.join(output, 'description.txt'); await driveDownload(doc, docPath, true);
     manifest.descriptionPath = path.relative(root, docPath);
-    manifest.pdfs.push(await preparePdf(material, 'discipulado'), await preparePdf(presentation, 'discipulado'));
+    manifest.pdfs.push(material.mimeType === 'application/pdf' ? await preparePdf(material, 'discipulado') : await prepareDocument(material), await preparePdf(presentation, 'discipulado'));
     const imageWork = await fs.mkdtemp(path.join(temp, 'image-'));
     await driveDownload(image, path.join(imageWork, image.name));
     run('convert-images.sh', imageWork);

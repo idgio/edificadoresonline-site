@@ -293,5 +293,30 @@
     "videoUrl": "https://www.youtube-nocookie.com/embed/lKIy2E9yEC4",
     "coverImage": "/images/discipulado-covers/noviembre.webp",
     "metaTitle": "Noviembre 2026 - Jehová El-Olam: El Dios Eterno - Edificadores Online"
+  },
+  {
+    "id": "2026-diciembre",
+    "year": 2026,
+    "month": "Diciembre",
+    "monthIndex": 12,
+    "slug": "diciembre",
+    "title": "Dios Salvador",
+    "subtitle": "El Infinito hecho Hombre",
+    "heroBlurb": "¿Sientes que diciembre se ha vuelto solo nostalgia, costumbre o el peso de intentar ganarte el favor de Dios con tus propias fuerzas?",
+    "summary": "¿Sientes que diciembre se ha vuelto solo nostalgia, costumbre o el peso de intentar ganarte el favor de Dios con tus propias fuerzas? Conocer a Dios Salvador —el Infinito hecho Hombre— no es celebrar un símbolo de temporada ni buscar una simple inspiración moral; es recibir una intervención de rescate. Dios no vino a maquillar nuestra conducta ni a dejarnos atrapados en la culpa, la vergüenza o la autosuficiencia, sino a buscarnos donde estábamos perdidos para devolvernos la identidad y abrirnos una historia completamente nueva.\n\nEn este estudio, profundizamos en lo que significa vivir bajo el gobierno del Salvador que rescata y restaura. Descubriremos que la salvación no es un premio al esfuerzo humano, sino un don de gracia que arranca el pecado de raíz y nos convierte en una nueva creación. Cuando el alma enfrenta su pasado o sus luchas internas, no se defiende escondiéndose en las apariencias ni confiando en falsos refugios como el control, el dinero o la reputación, sino recordando que esa misma gracia que perdona también entrena nuestro carácter para vivir de manera íntegra y diferente.",
+    "application": "Si Cristo es el único Salvador que entra en tu historia para rescatarte y recrear tu interior, tu caminar no tiene por qué seguir gobernado por las cosas viejas, el orgullo o la esclavitud interna. Es tiempo de dejar de intentar salvarte a ti mismo por obras y empezar a rendir cada área bajo Su señorío, permitiendo que Su gracia transforme tus hábitos diarios en la evidencia visible de una vida verdaderamente restaurada.",
+    "downloads": [
+      {
+        "label": "Descargar Material Didáctico",
+        "url": "https://downloads.edificadoresonline.com/discipulado/2026/diciembre/temas-de-diciembre.pdf"
+      },
+      {
+        "label": "Descargar Presentación",
+        "url": "https://downloads.edificadoresonline.com/discipulado/2026/diciembre/tema-1-refugio-diciembre.pdf"
+      }
+    ],
+    "videoUrl": "https://www.youtube-nocookie.com/embed/JgYAl70WinI",
+    "coverImage": "/images/discipulado-covers/diciembre.webp",
+    "metaTitle": "Diciembre 2026 - Dios Salvador: El Infinito hecho Hombre - Edificadores Online"
   }
 ]
